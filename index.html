@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ Quiz Master · Timer + Scoreboard</title>
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+ 
+<body>
+<div class="app-container" id="app">
+  <!-- header -->
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>📋 Quiz</h1>
+    <span style="color: #64748b; font-weight: 300;">⚡ timer</span>
+  </div>
+  <div class="subhead">multi‑category · scoreboard · high score</div>
+
+  <!-- top bar -->
+  <div class="top-bar">
+    <span class="category-badge" id="categoryBadge">General</span>
+    <span class="timer-box" id="timerDisplay">⏱️ 15</span>
+    <span class="score-box" id="scoreDisplay">🏆 0 / 0</span>
+  </div>
+
+  <!-- progress -->
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- main dynamic area -->
+  <div id="mainArea">
+    <!-- start screen -->
+    <div class="start-screen" id="startScreen">
+      <h2>🧠 ready?</h2>
+      <p>choose a category &amp; shuffle option</p>
+      <div class="category-selector" id="categorySelector">
+        <button class="cat-btn active" data-cat="web">Web Dev</button>
+        <button class="cat-btn" data-cat="js">JavaScript</button>
+        <button class="cat-btn" data-cat="cyber">Cybersecurity</button>
+        <button class="cat-btn" data-cat="gk">General</button>
+      </div>
+      <div class="shuffle-toggle" style="justify-content:center; margin:1rem 0;">
+        <label for="shuffleCheck">🔀 shuffle questions</label>
+        <input type="checkbox" id="shuffleCheck" checked />
+      </div>
+      <button class="btn btn-primary" id="startQuizBtn" style="font-size:1.2rem; padding:0.8rem 2.8rem;">Start Quiz</button>
+      <div style="margin-top:1.5rem; color:#94a3b8; font-size:0.9rem;">🏅 High score: <span id="highScoreDisplay">—</span></div>
+    </div>
+
+    <!-- question area (hidden) -->
+    <div id="questionArea" style="display: none;">
+      <div class="question-card">
+        <div class="q-text" id="questionText">Loading question...</div>
+        <div class="options-grid" id="optionsContainer"></div>
+        <div class="action-bar">
+          <div class="nav-group">
+            <button class="btn btn-outline" id="prevBtn">◀ Prev</button>
+            <button class="btn btn-outline" id="nextBtn">Next ▶</button>
+          </div>
+          <div>
+            <span style="color:#94a3b8; font-size:0.9rem;" id="questionCounter">1 / 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- result screen (hidden) -->
+    <div class="result-screen" id="resultScreen" style="display: none;">
+      <div style="font-size:3rem; margin-bottom:0.2rem;">🏁</div>
+      <div class="big-score" id="finalScore">0</div>
+      <div style="color:#cbd5e1; font-size:1.2rem;">out of <span id="totalQuestionsResult">0</span></div>
+      <div class="high-score" id="highScoreResult">🏅 High score: 0</div>
+      <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="retryBtn">🔄 Try again</button>
+        <button class="btn btn-outline" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">⏱️ each question · 15s · correct answers highlighted</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
